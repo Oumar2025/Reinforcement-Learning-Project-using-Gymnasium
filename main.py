@@ -2,9 +2,19 @@ import gymnasium as gym
 import numpy as np
 import time
 
+# Custom 5x5 map
+custom_map = [
+    "SFFFH",
+    "HFHFF",
+    "FFFHF",
+    "FHFFF",
+    "HFFFG"
+]
+
 # Create environment
 env = gym.make(
     "FrozenLake-v1",
+    desc=custom_map,
     render_mode="human",
     is_slippery=False
 )
@@ -21,7 +31,6 @@ epsilon = 0.1
 # TRAINING
 for episode in range(episodes):
 
-    # Reset environment
     state, _ = env.reset()
 
     done = False
@@ -44,10 +53,8 @@ for episode in range(episodes):
             - q_table[state, action]
         )
 
-        # Move to next state
         state = new_state
 
-        # Check if episode finished
         done = terminated or truncated
 
 print("Training Finished!")
@@ -59,13 +66,10 @@ done = False
 
 while not done:
 
-    # Choose best learned action
     action = np.argmax(q_table[state])
 
-    # Perform action
     state, reward, terminated, truncated, _ = env.step(action)
 
-    # Slow down animation
     time.sleep(0.5)
 
     done = terminated or truncated
